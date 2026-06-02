@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.env
+.env.local
+
+# Local runtime state
+data/
+outbox/
+dist/

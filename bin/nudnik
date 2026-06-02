@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Thin launcher so you can run ./bin/nudnik <command> without npm scripts.
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec node --no-warnings --import tsx "$DIR/src/cli.ts" "$@"

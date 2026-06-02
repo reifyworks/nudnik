@@ -1,0 +1,48 @@
+id: no-account-id-onboarding
+version: 1
+enabled: true
+description: Nudge contacts who still do not have a account_id after signup.
+
+safety:
+  # dry_run:true means even `tick --live` will NOT send for this workflow.
+  # Flip to false once you've reviewed dry-run output and your delivery setup.
+  dry_run: false
+  created_after: "2026-01-01T00:00:00Z"
+  recipient_allowlist:
+    - "*@example.com"
+    - "*@example.com"
+
+hubspot:
+  audience: contacts
+  required_properties:
+    - email
+    - firstname
+    - createdate
+    - account_id
+
+anchor:
+  field: createdate
+
+match:
+  mode: all
+  conditions:
+    - field: email
+      op: present
+    - field: account_id
+      op: absent
+
+steps:
+  - id: after-48h
+    delay: 48h
+    template: no-account-id-after-48h
+  - id: after-72h
+    delay: 72h
+    template: no-account-id-after-72h
+
+exit:
+  when_match_becomes_false: true
+  when_sequence_completes: true
+
+consent:
+  source: hubspot
+  email_type: transactional-product-lifecycle # confirm the real HubSpot subscription id

@@ -1,0 +1,33 @@
+{
+  "name": "nudnik",
+  "version": "0.1.0",
+  "description": "A local, rules-based transactional email engine. Reads contacts and consent from HubSpot, sends via your own SMTP — so you don't pay for HubSpot's workflow tier.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "nudnik": "bin/nudnik"
+  },
+  "scripts": {
+    "nudnik": "node --no-warnings --import tsx src/cli.ts",
+    "migrate": "node --no-warnings --import tsx src/cli.ts migrate",
+    "tick": "node --no-warnings --import tsx src/cli.ts tick",
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "mustache": "^4.2.0",
+    "nodemailer": "^6.9.16",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/mustache": "^4.2.5",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^6.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

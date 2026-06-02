@@ -1,0 +1,51 @@
+# Local fake HubSpot contacts. `createdate` accepts relative tokens like
+# "now-5d" so steps become due immediately — handy for demos and tests.
+#
+# Cases below exercise: a clean send, a non-match (has account_id), a too-new
+# contact (not yet due), a suppressed contact, an off-allowlist contact, and a
+# contact older than the rollout cutoff.
+contacts:
+  - id: "1001"
+    properties:
+      email: ada@example.com
+      firstname: Ada
+      createdate: now-5d        # 120h ago -> both 48h and 72h steps are due
+      account_id: null          # missing -> MATCHES the workflow
+
+  - id: "1002"
+    properties:
+      email: grace@example.com
+      firstname: Grace
+      createdate: now-5d
+      account_id: "acct_8842"     # present -> does NOT match (no enrollment)
+
+  - id: "1003"
+    properties:
+      email: linus@example.com
+      firstname: Linus
+      createdate: now-1h        # too new -> enrolls, but no step is due yet
+      account_id: null
+
+  - id: "1004"
+    properties:
+      email: edsger@example.com
+      firstname: Edsger
+      createdate: now-5d
+      account_id: null
+    consent:
+      sendable: false           # e.g. unsubscribed -> matches but send is suppressed
+      reason: unsubscribed
+
+  - id: "1005"
+    properties:
+      email: katherine@gmail.com  # not on the recipient_allowlist -> skipped
+      firstname: Katherine
+      createdate: now-5d
+      account_id: null
+
+  - id: "1006"
+    properties:
+      email: alan@example.com
+      firstname: Alan
+      createdate: "2024-03-01T00:00:00Z"  # before created_after cutoff -> not enrolled
+      account_id: null
